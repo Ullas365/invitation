@@ -1,313 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#120818" />
-  <title>ULLAS 365 — Food & Trade Festival 2027</title>
-  <meta name="description" content="You are invited to ULLAS 365 Food & Trade Festival 2027, from 23rd to 31st January at B.S.A. Ground, Jiaganj, Murshidabad." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="ULLAS 365 — Food & Trade Festival 2027" />
-  <meta property="og:description" content="23rd–31st January 2027 at B.S.A. Ground, Jiaganj, Murshidabad. You are cordially invited!" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="ULLAS 365 — Food & Trade Festival 2027" />
-  <meta name="twitter:description" content="23rd–31st January 2027 at B.S.A. Ground, Jiaganj, Murshidabad. You are cordially invited!" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --gold:#f5b942; --deep-red:#8b1e24; --royal-bg:#120818; --card-glass:rgba(255,255,255,.08); }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Poppins',sans-serif; background:radial-gradient(circle at top,#2b1038 0%,#120818 65%,#09040c 100%); color:#fff; overflow-x:hidden; min-height:100vh; }
-    #gate-overlay { position:fixed; inset:0; z-index:999; overflow:hidden; display:grid; place-items:center; isolation:isolate; background:radial-gradient(ellipse at 50% 42%,#42200f 0%,#170b10 48%,#050409 100%); transition:opacity .9s ease 1.35s,visibility .9s ease 1.35s; }
-    #gate-overlay::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 50% 100%,rgba(245,185,66,.16),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 25%,transparent 75%,rgba(0,0,0,.35)); }
-    #gate-overlay.opened { opacity:0; visibility:hidden; pointer-events:none; }
-    #gate3d { position:absolute; inset:0; width:100%; height:100%; display:block; }
-    .gate-ui { position:relative; z-index:3; width:min(90vw,560px); margin-top:38vh; text-align:center; pointer-events:none; text-shadow:0 3px 20px #000; }
-    .gate-kicker { color:#f6d58c; font-size:.68rem; letter-spacing:.34em; text-transform:uppercase; margin-bottom:12px; }
-    .gate-title { font-family:'Cinzel Decorative',serif; color:#ffe4a3; font-size:clamp(1.6rem,6vw,3rem); letter-spacing:.1em; line-height:1.1; }
-    .gate-subtitle { color:#f5dfbd; font-size:.72rem; letter-spacing:.24em; margin-top:10px; }
-    .enter-btn-wrap { margin-top:30px; pointer-events:auto; }
-    .enter-btn { position:relative; overflow:hidden; background:linear-gradient(120deg,#7d4b1e,#e6bd72 48%,#8d5a25); color:#1b1008; font-weight:700; font-size:.75rem; padding:15px 34px; border:1px solid #f8e1aa; border-radius:3px; cursor:pointer; box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 28px rgba(230,189,114,.22); letter-spacing:.22em; text-transform:uppercase; }
-    .enter-btn:hover { filter:brightness(1.15); transform:translateY(-2px); }
-    .gate-note { color:rgba(255,235,197,.66); font-size:.62rem; letter-spacing:.16em; margin-top:14px; }
-    @media(max-width:600px){ .gate-ui{margin-top:42vh}.gate-title{font-size:1.8rem}.gate-subtitle{font-size:.58rem} }
-    .canopy-container { position:relative; width:100%; height:110px; overflow:hidden; z-index:10; }
-    .drape-row { display:flex; width:110%; margin-left:-5%; position:absolute; top:0; }
-    .drape-row.row-2 { top:22px; opacity:.85; transform:scaleX(-1); }
-    .swag { flex:1; height:65px; border-radius:0 0 50% 50% / 0 0 100% 100%; box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 -10px 15px rgba(0,0,0,.25); animation:breezeWave 3.5s ease-in-out infinite alternate; transform-origin:top center; }
-    .swag:nth-child(5n+1){background:linear-gradient(180deg,#ff3b5c,#b81430);animation-delay:0s}
-    .swag:nth-child(5n+2){background:linear-gradient(180deg,#ffbe2e,#d98200);animation-delay:.4s}
-    .swag:nth-child(5n+3){background:linear-gradient(180deg,#00c9a7,#007a65);animation-delay:.8s}
-    .swag:nth-child(5n+4){background:linear-gradient(180deg,#ff6f3c,#c23b0e);animation-delay:1.2s}
-    .swag:nth-child(5n+5){background:linear-gradient(180deg,#9b5de5,#5a249c);animation-delay:1.6s}
-    @keyframes breezeWave { from{transform:skewX(-3deg) scaleY(.96)} to{transform:skewX(3deg) scaleY(1.06)} }
-    .fairy-lights { display:flex; justify-content:space-around; padding-top:72px; }
-    .bulb { width:10px; height:10px; border-radius:50%; background:#fff3b0; box-shadow:0 0 12px #ffd166,0 0 20px #ff9f1c; animation:twinkle 1.5s infinite alternate; }
-    .bulb:nth-child(even){animation-delay:.7s;background:#ffccd5;box-shadow:0 0 12px #ff4d6d}
-    @keyframes twinkle { from{opacity:.4;transform:scale(.85)} to{opacity:1;transform:scale(1.2)} }
-    .container { max-width:1050px; margin:0 auto; padding:10px 18px 60px; text-align:center; }
-    .badge { display:inline-block; background:rgba(245,185,66,.15); border:1px solid var(--gold); color:var(--gold); padding:6px 18px; border-radius:30px; font-size:.85rem; letter-spacing:1.5px; margin-bottom:12px; text-transform:uppercase; }
-    h1.main-title { font-family:'Cinzel Decorative',serif; font-size:clamp(2rem,5vw,3.6rem); background:linear-gradient(to right,#ffd166,#fff,#f5b942); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 4px 25px rgba(245,185,66,.3); line-height:1.2; }
-    .subtitle { font-size:clamp(1rem,2.5vw,1.35rem); color:#f8d7da; margin-top:6px; font-weight:400; letter-spacing:2px; }
-    .date-venue-box { margin:24px auto; background:var(--card-glass); backdrop-filter:blur(10px); border:1px solid rgba(245,185,66,.4); border-radius:16px; padding:18px 24px; max-width:680px; box-shadow:0 10px 30px rgba(0,0,0,.4); }
-    .date-text { font-size:1.35rem; font-weight:700; color:var(--gold); }
-    .venue-text { font-size:.95rem; color:#e2d4ec; margin-top:4px; }
-    .countdown { display:flex; justify-content:center; gap:12px; margin:20px 0 35px; }
-    .time-box { background:rgba(0,0,0,.45); border:1px solid rgba(245,185,66,.35); border-radius:12px; padding:10px 14px; min-width:72px; }
-    .time-box span { display:block; font-size:1.5rem; font-weight:700; color:var(--gold); }
-    .time-box small { font-size:.7rem; text-transform:uppercase; color:#ccc; }
-    .fairground-perspective { margin-top:25px; background:linear-gradient(180deg,rgba(255,255,255,.03) 0%,rgba(245,185,66,.06) 100%); border:1px solid rgba(255,255,255,.12); border-radius:24px; padding:25px 15px; position:relative; }
-    .section-heading { font-size:1rem; color:var(--gold); letter-spacing:1.5px; margin-bottom:18px; text-transform:uppercase; }
-    .main-stage { background:linear-gradient(180deg,#3c096c 0%,#7b2cbf 60%,#240046 100%); border:2px solid var(--gold); border-radius:18px 18px 6px 6px; padding:22px 15px; max-width:580px; margin:0 auto 24px; position:relative; box-shadow:0 0 35px rgba(157,78,221,.5); overflow:hidden; }
-    .spotlight { position:absolute; top:-20px; width:90px; height:160px; background:radial-gradient(ellipse at top,rgba(255,243,176,.45),transparent 75%); transform-origin:top center; animation:sweepLight 4s ease-in-out infinite alternate; pointer-events:none; }
-    .spotlight.left{left:15%}.spotlight.right{right:15%;animation-delay:2s}
-    @keyframes sweepLight { from{transform:rotate(-22deg)} to{transform:rotate(22deg)} }
-    .main-stage h3 { font-family:'Cinzel Decorative',serif; color:#ffd166; font-size:1.3rem; }
-    .main-stage p { font-size:.85rem; color:#f3e8ff; margin-top:4px; }
-    .walkway-grid { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:12px; align-items:stretch; }
-    .stall-column { display:flex; flex-direction:column; gap:10px; }
-    .stall-card { padding:12px 8px; border-radius:10px; font-size:.8rem; font-weight:600; transition:transform .3s ease; }
-    .stall-card:hover { transform:scale(1.04); }
-    .stall-trade { background:rgba(58,134,255,.18); border:1px solid #3a86ff; color:#bde0fe; }
-    .stall-food { background:rgba(255,159,28,.2); border:1px solid #ff9f1c; color:#ffedd8; }
-    .center-plaza { display:flex; flex-direction:column; justify-content:space-between; gap:12px; background:rgba(255,255,255,.04); border-radius:16px; padding:14px 10px; border:1px dashed rgba(245,185,66,.35); }
-    .zone-bubble { background:rgba(214,40,40,.22); border:1px solid #f77f00; border-radius:14px; padding:14px 10px; }
-    .zone-bubble.kids { background:rgba(6,214,160,.16); border-color:#06d6a0; }
-    .zone-bubble h4 { font-size:.9rem; color:#ffd166; margin-bottom:4px; }
-    .zone-bubble p { font-size:.78rem; color:#e0e0e0; }
-    .actions { margin-top:32px; display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
-    .btn-action { text-decoration:none; padding:12px 24px; border-radius:50px; font-weight:600; font-size:.92rem; transition:all .3s ease; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
-    .btn-map { background:var(--gold); color:#1f0612; box-shadow:0 5px 20px rgba(245,185,66,.4); }
-    .btn-share { background:transparent; color:#fff; border:1.5px solid var(--gold); }
-    .btn-action:hover { transform:translateY(-3px); }
-    footer { margin-top:40px; font-size:.8rem; color:#9d8ca8; }
-    button:focus-visible,a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
-    @media(max-width:650px) {
-      .walkway-grid { grid-template-columns:1fr; }
-      .stall-column { flex-direction:row; flex-wrap:wrap; justify-content:center; }
-      .stall-card { flex:1 1 42%; }
-      .date-text { font-size:1.08rem; }
-      .countdown { gap:6px; }
-      .time-box { min-width:0; flex:1; padding:9px 5px; }
-      .time-box span { font-size:1.25rem; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
-    }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f7edda">
+<title>ULLAS 365 — Enter the Festival</title>
+<meta name="description" content="Explore the ULLAS 365 Food & Trade Festival 2027 in an interactive 3D experience.">
+<meta property="og:title" content="ULLAS 365 — Food & Trade Festival 2027"><meta property="og:description" content="Walk into the festival. Explore food stalls, trade stalls and the main stage.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33251a;--gold:#a66d2d;--cream:#fbf5e9}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e9dfcb;color:var(--ink);font-family:'DM Sans',sans-serif}#world{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(180deg,rgba(247,239,222,.18),rgba(46,32,20,.25));pointer-events:none}
+.intro-card{pointer-events:auto;text-align:center;padding:24px 28px;max-width:min(92vw,560px);background:rgba(255,250,239,.9);border:1px solid rgba(166,109,45,.55);box-shadow:0 18px 65px #34200d35;backdrop-filter:blur(12px)}
+.eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#92602b}.intro-card h1{font:800 clamp(30px,7vw,56px)/1.05 Cinzel,serif;margin:12px 0 8px;color:#49301b}.intro-card p{margin:0;color:#71563a;font-size:12px;letter-spacing:.12em}
+#enter{margin-top:22px;border:0;background:#8c5426;color:#fff8e9;padding:14px 28px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px #8c54264d}
+#enter:hover{background:#633919}#hud{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+.topbar{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brand{background:#fff9eddf;border:1px solid #c9a878;padding:9px 12px;box-shadow:0 4px 16px #36230f1c}.brand strong{display:block;font:700 14px Cinzel,serif;letter-spacing:.08em}.brand small{font-size:9px;letter-spacing:.12em;color:#806345}
+.hud-actions{display:flex;gap:8px;pointer-events:auto}.hud-btn{border:1px solid #b88a54;background:#fff9edeb;color:#55391f;padding:10px 12px;font-size:11px;font-weight:700}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#fff9eddf;border:1px solid #c9a878;padding:9px 14px;font-size:11px;white-space:nowrap;color:#654a2c}
+#movePad{position:absolute;left:18px;bottom:22px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:5px;pointer-events:auto}
+.pad{border:1px solid #b88a54;background:#fff8e8df;color:#58391e;font-size:17px;touch-action:none}.pad.up{grid-column:2}.pad.left{grid-column:1;grid-row:2}.pad.down{grid-column:2;grid-row:2}.pad.right{grid-column:3;grid-row:2}
+#lookHint{position:absolute;right:18px;bottom:28px;font-size:10px;color:#fff;background:#38281899;padding:8px 10px}
+#loading{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#f7edda;color:#55391f;font:600 13px 'DM Sans';letter-spacing:.1em}
+@media(max-width:600px){.intro-card{padding:22px 18px}.hint{bottom:118px;font-size:10px}.topbar{top:9px;left:9px;right:9px}.brand{padding:7px 9px}.brand strong{font-size:12px}.hud-btn{padding:8px 9px;font-size:10px}#lookHint{bottom:28px;right:12px}}
+</style></head>
 <body>
-  <noscript><style>#gate-overlay{display:none!important}</style></noscript>
-  <div id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-label="Festival entrance">
-    <canvas id="gate3d" aria-hidden="true"></canvas>
-    <div class="gate-ui">
-      <div class="gate-kicker">A celebration of culture, food &amp; commerce</div>
-      <h2 class="gate-title" id="gate-title">ULLAS 365</h2>
-      <p class="gate-subtitle">FOOD &amp; TRADE FESTIVAL · 2027</p>
-      <div class="enter-btn-wrap"><button class="enter-btn" type="button" onclick="openFestivalGate()">Enter the celebration</button></div>
-      <p class="gate-note">23 JAN — 31 JAN · JIAGANJ, MURSHIDABAD</p>
-    </div>
-  </div>
-  <div class="canopy-container" aria-hidden="true">
-    <div class="drape-row"><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div></div>
-    <div class="drape-row row-2"><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div></div>
-    <div class="fairy-lights"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
-  </div>
-  <main class="container" id="main-content" tabindex="-1">
-    <div class="badge">You Are Cordially Invited</div>
-    <h1 class="main-title">ULLAS 365</h1>
-    <div class="subtitle">FOOD &amp; TRADE FESTIVAL 2027</div>
-    <div class="date-venue-box">
-      <div class="date-text">📅 23rd January – 31st January, 2027</div>
-      <div class="venue-text">📍 B.S.A. Ground, Jiaganj, Murshidabad (Sripat Singh College New Building Road)</div>
-    </div>
-    <div class="countdown" id="countdown" aria-label="Time until festival begins" aria-live="off">
-      <div class="time-box"><span id="days">00</span><small>Days</small></div>
-      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
-      <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
-      <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
-    </div>
-    <div class="fairground-perspective">
-      <div class="section-heading">🎪 Festival Arena &amp; Attractions</div>
-      <div class="main-stage"><div class="spotlight left"></div><div class="spotlight right"></div><h3>🎭 MAIN STAGE</h3><p>Celebrity Performances • Live Music • Cultural Nights</p></div>
-      <div class="walkway-grid">
-        <div class="stall-column">
-          <div class="stall-card stall-trade">🛍️ Trade Stalls<br><small>Fashion, Handicrafts &amp; Lifestyle</small></div>
-          <div class="stall-card stall-food">🍛 Food &amp; Tea<br><small>Authentic Bengali &amp; Street Flavours</small></div>
-          <div class="stall-card stall-trade">🎁 Brand Expo<br><small>Home Decor &amp; Exclusive Deals</small></div>
-        </div>
-        <div class="center-plaza">
-          <div class="zone-bubble"><h4>🎤 Live Activity &amp; Adda Zone</h4><p>Street Play (Live Natok), Live Quiz &amp; Guitar Open Mic</p></div>
-          <div class="zone-bubble kids"><h4>🎡 Kids Zone &amp; Rides</h4><p>Fun Rides, Games &amp; Child Activity Arena</p></div>
-          <div style="font-size:.78rem;color:#ffd166">🚗 Dedicated Inside-Ground Car, Bike &amp; Cycle Parking Available</div>
-        </div>
-        <div class="stall-column">
-          <div class="stall-card stall-trade">🛍️ Trade Stalls<br><small>Electronics, Books &amp; Artisan Crafts</small></div>
-          <div class="stall-card stall-food">☕ Food &amp; Tea<br><small>Kebabs, Biryani, Desserts &amp; Tea</small></div>
-          <div class="stall-card stall-trade">✨ 30 Grand Stalls<br><small>15 Left + 15 Right Promenade</small></div>
-        </div>
-      </div>
-    </div>
-    <div class="actions">
-      <a class="btn-action btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=BSA+Ground+Jiaganj+Murshidabad" target="_blank" rel="noopener noreferrer">📍 Open Ground Location</a>
-      <button class="btn-action btn-share" type="button" onclick="shareInvite()">📲 Share Invitation</button>
-    </div>
-    <footer>Organized by Ullas 365 • B.S.A. Ground, Jiaganj, Murshidabad</footer>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <script>
-    const gateOverlay = document.getElementById('gate-overlay');
-    const mainContent = document.getElementById('main-content');
-    mainContent.inert = true;
-    function openFestivalGate() {
-      if (gateOverlay.classList.contains('opened')) return;
-      gateOverlay.dispatchEvent(new Event('festival-gate-open'));
-      gateOverlay.classList.add('opened');
-      mainContent.removeAttribute('inert');
-      mainContent.focus({preventScroll:true});
-      if (typeof confetti === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        try {
-          confetti({particleCount:90,spread:80,origin:{y:.6},colors:['#f5b942','#ff3b5c','#00c9a7','#ffffff']});
-        } catch (error) {
-          console.warn('Confetti animation could not be started.', error);
-        }
-      }
-    }
-    const eventStart = new Date('2027-01-23T17:00:00+05:30').getTime();
-    const eventEnd = new Date('2027-01-31T22:00:00+05:30').getTime();
-    const countdown = document.getElementById('countdown');
-    let countdownTimer;
-    let countdownState = 'waiting';
-    function updateCountdown() {
-      const now = Date.now();
-      if (now >= eventStart && now < eventEnd) {
-        if (countdownState !== 'live') {
-          countdownState = 'live';
-          countdown.innerHTML = '<div class="badge" role="status">🎉 Festival is Live!</div>';
-          clearInterval(countdownTimer);
-        }
-        return;
-      }
-      if (now >= eventEnd) {
-        if (countdownState !== 'ended') {
-          countdownState = 'ended';
-          countdown.innerHTML = '<div class="badge" role="status">Festival has ended. Thank you!</div>';
-          clearInterval(countdownTimer);
-        }
-        return;
-      }
-      const diff = eventStart - now;
-      document.getElementById('days').textContent = Math.floor(diff / 86400000);
-      document.getElementById('hours').textContent = Math.floor(diff / 3600000 % 24);
-      document.getElementById('mins').textContent = Math.floor(diff / 60000 % 60);
-      document.getElementById('secs').textContent = Math.floor(diff / 1000 % 60);
-    }
-    updateCountdown();
-    if (countdownState === 'waiting') {
-      countdownTimer = setInterval(updateCountdown,1000);
-    }
-    async function shareInvite() {
-      const shareData = {title:'ULLAS 365 — Food & Trade Festival 2027',text:'You are invited to ULLAS 365 Food & Trade Festival (23rd - 31st Jan 2027) at B.S.A. Ground, Jiaganj!',url:window.location.href};
-      try {
-        if (navigator.share) { await navigator.share(shareData); return; }
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(window.location.href);
-          alert('Invitation link copied! Share it on WhatsApp.');
-          return;
-        }
-        window.prompt('Copy this invitation link:',window.location.href);
-      } catch (error) {
-        if (error && error.name !== 'AbortError') window.prompt('Copy this invitation link:',window.location.href);
-      }
-    }
-  </script>
-
-  <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-    const canvas = document.getElementById('gate3d');
-    const overlay = document.getElementById('gate-overlay');
-    if (canvas && overlay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x10080b);
-        scene.fog = new THREE.FogExp2(0x10080b, 0.035);
-        const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
-        camera.position.set(0, 3.3, 13.5);
-        camera.lookAt(0, 2.3, 0);
-        const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-        renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
-        renderer.setSize(innerWidth,innerHeight);
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
-        scene.add(new THREE.HemisphereLight(0xffdfb0,0x16090c,2.0));
-        const key = new THREE.DirectionalLight(0xffd28a,4.2);
-        key.position.set(-4,9,8); key.castShadow=true; key.shadow.mapSize.set(1024,1024); scene.add(key);
-        const warm = new THREE.PointLight(0xff9b38,95,18); warm.position.set(0,4,4); scene.add(warm);
-        const gold = new THREE.MeshStandardMaterial({color:0xc18a3b,metalness:.82,roughness:.27});
-        const goldBright = new THREE.MeshStandardMaterial({color:0xffd98c,metalness:.72,roughness:.22,emissive:0x4b2608});
-        const wood = new THREE.MeshStandardMaterial({color:0x40151b,metalness:.22,roughness:.42});
-        const darkWood = new THREE.MeshStandardMaterial({color:0x210b12,metalness:.18,roughness:.5});
-        const stone = new THREE.MeshStandardMaterial({color:0x4b2a22,metalness:.28,roughness:.65});
-        const floor = new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x130b0d,roughness:.9}));
-        floor.rotation.x=-Math.PI/2; floor.position.y=-.05; floor.position.z=-5; floor.receiveShadow=true; scene.add(floor);
-        const gate = new THREE.Group(); scene.add(gate);
-        function box(parent,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
-        // Monumental stone piers and lintel
-        box(gate,.62,7.2,.95,stone,-3.25,3.55,0); box(gate,.62,7.2,.95,stone,3.25,3.55,0);
-        box(gate,7.1,.62,1.05,stone,0,7.1,0);
-        box(gate,7.55,.18,1.25,gold,0,7.45,0);
-        // Twin doors pivot on the outer edges
-        const left = new THREE.Group(), right = new THREE.Group();
-        left.position.set(-2.92,0,.42); right.position.set(2.92,0,.42);
-        gate.add(left,right);
-        function makeDoor(parent,sign){
-          box(parent,2.9,5.95,.34,wood,sign*1.45,3.0,0);
-          box(parent,2.64,5.62,.12,gold,sign*1.45,3.0,.22);
-          box(parent,2.43,5.38,.10,darkWood,sign*1.45,3.0,.30);
-          // Raised inset panels
-          for(let y of [1.65,4.25]){
-            box(parent,1.78,2.05,.12,wood,sign*1.45,y,.39);
-            box(parent,1.58,1.84,.08,gold,sign*1.45,y,.47);
-            box(parent,1.39,1.65,.08,darkWood,sign*1.45,y,.53);
-            const med = new THREE.Mesh(new THREE.OctahedronGeometry(.36,0),goldBright);
-            med.position.set(sign*1.45,y,.66); med.rotation.z=Math.PI/4; med.castShadow=true; parent.add(med);
-          }
-          // Vertical brass rails and studs
-          for(let x of [sign*.28,sign*2.62]) box(parent,.075,5.7,.09,goldBright,x,3,.56);
-          for(let y=.55;y<5.8;y+=.48){const stud=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),goldBright);stud.position.set(sign*1.45,y,.62);parent.add(stud);}
-          const handle=new THREE.Mesh(new THREE.TorusGeometry(.13,.035,8,18),goldBright);handle.position.set(sign*2.25,3,.68);parent.add(handle);
-        }
-        makeDoor(left,1); makeDoor(right,-1);
-        // Ornamental arch crown
-        const arch = new THREE.Mesh(new THREE.TorusGeometry(2.55,.13,12,64,Math.PI),goldBright);
-        arch.position.set(0,5.65,.1); arch.rotation.z=Math.PI; gate.add(arch);
-        for(let i=0;i<9;i++){const a=Math.PI-(i/8)*Math.PI;const bead=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),goldBright);bead.position.set(Math.cos(a)*2.55,5.65+Math.sin(a)*2.55,.2);gate.add(bead);}
-        // Crest and hanging lanterns
-        const crest=new THREE.Mesh(new THREE.OctahedronGeometry(.42,1),goldBright);crest.position.set(0,7.95,.2);gate.add(crest);
-        for(const x of [-3.9,3.9]){const lamp=new THREE.PointLight(0xffb64c,35,7);lamp.position.set(x,5.8,1.3);scene.add(lamp);const cage=box(gate,.22,.5,.22,gold,x,5.8,1.1);const glow=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),new THREE.MeshBasicMaterial({color:0xffd47a}));glow.position.set(x,5.8,1.3);gate.add(glow);}
-        // Perspective approach path
-        for(let i=0;i<12;i++){const tile=box(scene,5.4,.035,.7,new THREE.MeshStandardMaterial({color:i%2?0x3b2118:0x29150f,roughness:.8}),0,-.015,-1.2-i*.85);tile.position.z=-1.2-i*.85;}
-        // Floating firefly lights
-        const particles=new THREE.Group();scene.add(particles);
-        for(let i=0;i<85;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.018+Math.random()*.025,6,6),new THREE.MeshBasicMaterial({color:i%3?0xffc66e:0xffe7b0}));p.position.set((Math.random()-.5)*13,Math.random()*8,Math.random()*2-3);particles.add(p);}
-        let opening=false,openedAt=0,frame=0;
-        window.addEventListener('festival-gate-open',()=>{opening=true;openedAt=performance.now();});
-        const clock=new THREE.Clock();
-        function animate(){
-          if(!renderer.domElement.isConnected)return;
-          requestAnimationFrame(animate); const t=clock.getElapsedTime(); frame++;
-          particles.rotation.y=Math.sin(t*.12)*.08;
-          particles.children.forEach((p,i)=>{p.position.y+=Math.sin(t*1.1+i)*.0009;p.material.opacity=.65+.35*Math.sin(t*2+i);});
-          if(!opening){camera.position.x=Math.sin(t*.18)*.12;camera.position.y=3.3+Math.sin(t*.3)*.045;camera.lookAt(0,2.6,0);}
-          else {const p=Math.min((performance.now()-openedAt)/1550,1);const ease=1-Math.pow(1-p,3);left.rotation.y=-ease*1.38;right.rotation.y=ease*1.38;camera.position.z=13.5-ease*3.2;camera.position.y=3.3+ease*.15;camera.lookAt(0,2.8,0);}
-          renderer.render(scene,camera);
-        }
-        animate();
-        addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));});
-      } catch(err) { console.warn('3D entrance unavailable; showing static entrance.',err); }
-    }
-  </script>
-</body>
-</html>
+<div id="world"></div>
+<div id="loading">PREPARING THE FESTIVAL GROUND…</div>
+<div id="intro"><div class="intro-card"><div class="eyebrow">A grand celebration in Jiaganj</div><h1>ULLAS 365</h1><p>FOOD &amp; TRADE FESTIVAL · 23—31 JANUARY 2027</p><button id="enter">Enter the Festival</button></div></div>
+<div id="hud">
+ <div class="topbar"><div class="brand"><strong>ULLAS 365</strong><small>FOOD &amp; TRADE FESTIVAL 2027</small></div><div class="hud-actions"><button class="hud-btn" id="reset">RESET VIEW</button><button class="hud-btn" id="share">SHARE</button></div></div>
+ <div class="hint">Drag to look around · Use W A S D or the arrows to walk</div>
+ <div id="movePad"><button class="pad up" data-move="forward">▲</button><button class="pad left" data-move="left">◀</button><button class="pad down" data-move="back">▼</button><button class="pad right" data-move="right">▶</button></div>
+ <div id="lookHint">DRAG TO LOOK</div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const root=document.getElementById('world'),loading=document.getElementById('loading');
+let scene,camera,renderer,entered=false,yaw=0,pitch=0,dragging=false,lastX=0,lastY=0;
+const keys={forward:false,back:false,left:false,right:false};
+const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(parent,r1,r2,h,material,x,y,z,segments=12){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function line(parent,points,r,material){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(24,points.length*5),r,8,false),material);mesh.castShadow=true;parent.add(mesh);return mesh}
+function buildGate(){
+ const g=new THREE.Group();scene.add(g);g.position.set(0,0,10);
+ const stone=mat('#d6c2a0'),stoneShade=mat('#9c805d'),iron=mat('#242629',.28,.82),ironGold=mat('#a8793c',.3,.78);
+ // mansion-like piers
+ for(const x of [-4.25,4.25]){
+  box(g,.9,7.4,1.05,stone,x,3.7,0);box(g,1.12,.28,1.25,stoneShade,x,6.95,0);box(g,1.35,.38,1.45,stone,x,7.25,0);
+  box(g,.72,.16,1.12,ironGold,x,7.48,0);
+  for(let y=1.1;y<6.7;y+=1.05)box(g,.98,.045,1.08,stoneShade,x,y,0);
+  cyl(g,.2,.27,.55,stoneShade,x,7.72,0,8);
+  const fin=cyl(g,.015,.22,.62,stoneShade,x,8.3,0,8);fin.rotation.z=Math.PI;
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),ironGold);ball.position.set(x,8.68,0);g.add(ball);
+ }
+ box(g,8.7,.42,1.1,stone,0,7.2,0);box(g,8.2,.16,1.18,ironGold,0,7.48,0);
+ // arched crest over gate
+ line(g,[[-3.75,7.5,.1],[-3.1,8.05,.1],[-2.1,8.48,.1],[0,8.7,.1],[2.1,8.48,.1],[3.1,8.05,.1],[3.75,7.5,.1]],.11,iron);
+ const doors=[];
+ for(const side of [-1,1]){
+  const pivot=new THREE.Group();pivot.position.set(side*3.78,0,.3);g.add(pivot);doors.push({pivot,side});
+  const leaf=new THREE.Group();pivot.add(leaf);leaf.position.x=-side*1.89;
+  box(leaf,3.78,6.2,.16,iron,-side*1.89,3.15,0);
+  // perimeter frame
+  for(const x of [-3.65,-.13])box(leaf,.13,6.25,.22,ironGold,x,3.15,.15);
+  for(const y of [.18,6.12])box(leaf,3.7,.14,.22,ironGold,-1.89,y,.15);
+  // dense vertical grille rods with spear tips
+  for(let i=0;i<=12;i++){const x=-3.62+i*.288;box(leaf,.045,5.55,.055,iron,x,3.1,.22);cyl(leaf,.015,.07,.24,ironGold,x,5.98,.22,4);}
+  // horizontal rails
+  for(const y of [1.1,3.05,5.05])box(leaf,3.72,.12,.16,ironGold,-1.89,y,.25);
+  // scrollwork ornaments, mirrored curls
+  for(const cx of [-2.85,-1.9,-.95]){
+   const pts=[];for(let k=0;k<=24;k++){const a=k/24*Math.PI*2;const rad=.36*(1-k/30);pts.push([cx+rad*Math.cos(a),3.9+rad*Math.sin(a),.34]);}
+   line(leaf,pts,.035,ironGold);
+  }
+  // central medallion
+  const med=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),ironGold);med.position.set(-side*1.89,3.1,.42);leaf.add(med);
+ }
+ return {g,doors};
+}
+function buildStall(x,z,label,kind,index){
+ const group=new THREE.Group();scene.add(group);group.position.set(x,0,z);
+ const wood=mat(kind==='food'?'#8c5735':'#526b65'),cream=mat('#f6e8ca'),trim=mat('#d6ad69',.42,.25);
+ box(group,3.35,2.45,.18,wood,0,1.23,0);box(group,3.55,.16,2.0,trim,0,2.5,-.15);
+ // counter facing walkway (towards center)
+ box(group,3.4,.85,.72,cream,0,.48,.95);box(group,3.5,.12,.78,trim,0,.95,.95);
+ // open service window dark inset
+ box(group,2.6,1.12,.05,mat('#392b21'),0,1.72,.12);
+ // fabric awning
+ const awning=mat(index%2?'#c95c45':'#2f8a80');
+ box(group,3.7,.14,1.2,awning,0,2.63,.55);
+ for(let i=0;i<8;i++){const stripe=box(group,.045,.17,1.18,cream,-1.78+i*.51,2.64,.56);}
+ // signboard
+ box(group,2.65,.48,.12,trim,0,2.95,-.02);box(group,2.52,.34,.08,wood,0,2.95,.06);
+ // sign text via canvas
+ const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#fff0d1';ctx.font='bold 43px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label.toUpperCase(),256,48);
+ const tex=new THREE.CanvasTexture(c);const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.45,.42),new THREE.MeshBasicMaterial({map:tex,transparent:true}));sign.position.set(0,2.95,.115);group.add(sign);
+ // corner posts and hanging bulbs
+ for(const px of [-1.62,1.62]){cyl(group,.055,.055,2.65,trim,px,1.3,.18,8);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xffe1a0}));bulb.position.set(px,2.18,.28);group.add(bulb);}
+}
+function buildCanopy(){
+ const colors=['#df6554','#e5b84e','#4c9a8b','#e18a4c','#6d82ad','#d77b9b'];
+ // ribbon-like fabric strips with real gaps, stretched across the fairground
+ for(let i=0;i<11;i++){
+  const z=6-i*4.5;
+  const color=mat(colors[i%colors.length],.88,0);
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-13,10,z),new THREE.Vector3(-7,11.2,z-.8),new THREE.Vector3(0,10.5,z-1.4),new THREE.Vector3(7,11.2,z-.8),new THREE.Vector3(13,10,z)]);
+  const geo=new THREE.TubeGeometry(curve,48,.17,8,false); // visual seam / soft edge
+  const ribbon=new THREE.Mesh(new THREE.PlaneGeometry(26,.95,1,1),color);
+  ribbon.position.set(0,10.5,z-.7);ribbon.rotation.x=-.05;ribbon.castShadow=true;scene.add(ribbon);
+  // rolled hems at both long edges
+  line(scene,[[-13,10,z],[0,10.5,z-1.4],[13,10,z]],.045,mat('#f4d9a5',.5,.1));
+ }
+}
+function buildStage(){
+ const stage=new THREE.Group();scene.add(stage);stage.position.set(0,0,-48);
+ const base=mat('#76513a'),red=mat('#923e36'),gold=mat('#d5a85e',.35,.35),dark=mat('#352b32');
+ box(stage,22,.8,7,base,0,.4,0);box(stage,21,.3,6.6,gold,0,.95,0);
+ box(stage,20,5,.5,red,0,3.5,-3.2);box(stage,21,.35,1.1,gold,0,6.15,-3.2);
+ // proscenium columns
+ for(const x of [-9,9]){box(stage,.55,5.3,.65,gold,x,3.3,-2.8);box(stage,.9,.25,.9,base,x,6,-2.8);}
+ // roof arch
+ line(stage,[[-10,6,-3],[ -7,7.8,-3],[0,8.5,-3],[7,7.8,-3],[10,6,-3]],.24,gold);
+ // stage backdrop
+ box(stage,14,3.6,.15,dark,0,3.5,-2.85);
+ // display text
+ const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.fillStyle='#f4d69c';ctx.font='bold 100px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ULLAS 365',512,110);ctx.font='36px sans-serif';ctx.fillText('FOOD  •  TRADE  •  CULTURE',512,190);
+ const tex=new THREE.CanvasTexture(c);const sign=new THREE.Mesh(new THREE.PlaneGeometry(12,3),new THREE.MeshBasicMaterial({map:tex,transparent:true}));sign.position.set(0,3.55,-2.74);stage.add(sign);
+ for(let i=0;i<6;i++){const beam=new THREE.SpotLight(i%2?0xffe3ae:0xffbd77,65,34,Math.PI/7,.5,1);beam.position.set(-8+i*3.2,7,1);beam.target.position.set(-6+i*2.4,0,-5);stage.add(beam,beam.target);}
+}
+function init(){
+ scene=new THREE.Scene();scene.background=new THREE.Color('#d9e4e2');scene.fog=new THREE.Fog('#d9e4e2',48,100);
+ camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.72,16);camera.rotation.order='YXZ';
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;root.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight('#fff4dc','#9a8068',2.15));const sun=new THREE.DirectionalLight('#fff0cf',3.1);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-32;sun.shadow.camera.right=32;sun.shadow.camera.top=32;sun.shadow.camera.bottom=-65;scene.add(sun);
+ const ground=mat('#d8c6a5');const floor=new THREE.Mesh(new THREE.PlaneGeometry(64,115),ground);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.08,-34);floor.receiveShadow=true;scene.add(floor);
+ // broad central promenade with stone edging
+ box(scene,8,.045,94,mat('#eadfc8'),0,-.025,-31);
+ for(const x of [-4.35,4.35])box(scene,.18,.08,94,mat('#a98b63'),x,.015,-31);
+ for(let z=12;z>-77;z-=3.2)box(scene,7.9,.018,.035,mat('#d0bea0'),0,.005,z);
+ // outer boundary walls
+ for(const x of [-15,15]){box(scene,.35,2.3,100,mat('#c2aa84'),x,1.1,-31);for(let z=12;z>-78;z-=8)box(scene,.55,2.8,.55,mat('#a78b68'),x,1.4,z);}
+ // lawn pockets and decorative planters
+ for(const x of [-11.2,11.2])for(let z=5;z>-70;z-=12){box(scene,2.3,.12,3.4,mat('#8da17b'),x,-.005,z);for(const px of [-.7,0,.7]){cyl(scene,.28,.36,.42,mat('#b68a57'),x+px,.23,z,12);const plant=new THREE.Mesh(new THREE.SphereGeometry(.5,10,8),mat('#66845d'));plant.position.set(x+px,.75,z);scene.add(plant);}}
+ buildCanopy();
+ // stalls in long rows, fronts face the central promenade
+ const foods=['BENGALI FOOD','STREET BITES','SWEETS & TEA','BIRYANI HOUSE','JUICE BAR','SNACK CORNER'];
+ const trades=['HANDICRAFTS','FASHION','HOME & LIVING','BOOKS & ART','LOCAL BRANDS','GIFT HOUSE'];
+ for(let i=0;i<6;i++){const z=4-i*7.2;buildStall(-7.2,z,foods[i],'food',i);buildStall(7.2,z,trades[i],'trade',i+1);}
+ buildStage();
+ const gate=buildGate();
+ // welcoming sign above the inner side of gate
+ const c=document.createElement('canvas');c.width=800;c.height=160;const ctx=c.getContext('2d');ctx.fillStyle='#f5dfb7';ctx.font='bold 64px Georgia';ctx.textAlign='center';ctx.fillText('WELCOME TO ULLAS 365',400,100);
+ const tex=new THREE.CanvasTexture(c);const banner=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.28),new THREE.MeshBasicMaterial({map:tex,transparent:true}));banner.position.set(0,6.2,9.25);scene.add(banner);
+ let gateOpened=false;
+ document.getElementById('enter').addEventListener('click',()=>{if(entered)return;entered=true;document.getElementById('intro').style.display='none';document.getElementById('hud').style.display='block';gate.doors.forEach(({pivot,side})=>{pivot.rotation.y=side*1.22;});});
+ window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.forward=true;if(k==='s'||k==='arrowdown')keys.back=true;if(k==='a'||k==='arrowleft')keys.left=true;if(k==='d'||k==='arrowright')keys.right=true;});
+ window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.forward=false;if(k==='s'||k==='arrowdown')keys.back=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false;});
+ const el=renderer.domElement;
+ el.addEventListener('pointerdown',e=>{if(!entered)return;dragging=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);});
+ el.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-.85,Math.min(.85,pitch-dy*.003));});
+ el.addEventListener('pointerup',()=>dragging=false);el.addEventListener('pointercancel',()=>dragging=false);
+ document.querySelectorAll('[data-move]').forEach(b=>{const key=b.dataset.move;const on=()=>keys[key]=true,off=()=>keys[key]=false;b.addEventListener('pointerdown',e=>{e.preventDefault();on();b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off));});
+ document.getElementById('reset').onclick=()=>{camera.position.set(0,1.72,16);yaw=0;pitch=0};
+ document.getElementById('share').onclick=async()=>{const data={title:'ULLAS 365 — Food & Trade Festival 2027',text:'Explore the ULLAS 365 festival ground in 3D.',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copied');}}catch(e){}};
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(entered){const speed=keys.forward||keys.back||keys.left||keys.right?dt*7:0;const forward=(keys.forward?1:0)-(keys.back?1:0);const side=(keys.right?1:0)-(keys.left?1:0);camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;camera.position.x=Math.max(-12,Math.min(12,camera.position.x));camera.position.z=Math.max(-76,Math.min(18,camera.position.z));camera.rotation.set(pitch,yaw,0,'YXZ');}renderer.render(scene,camera);}
+ animate();window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));});
+ loading.remove();
+}
+try{init()}catch(err){console.error(err);loading.textContent='3D experience could not load. Please refresh or use a WebGL-enabled browser.';}
+</script></body></html>
