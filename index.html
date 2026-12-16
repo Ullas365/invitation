@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120818" />
+  <title>ULLAS 365 — Food & Trade Festival 2027</title>
+  <meta name="description" content="You are invited to ULLAS 365 Food & Trade Festival 2027, from 23rd to 31st January at B.S.A. Ground, Jiaganj, Murshidabad." />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --gold:#f5b942; --deep-red:#8b1e24; --royal-bg:#120818; --card-glass:rgba(255,255,255,.08); }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins',sans-serif; background:radial-gradient(circle at top,#2b1038 0%,#120818 65%,#09040c 100%); color:#fff; overflow-x:hidden; min-height:100vh; }
+    #gate-overlay { position:fixed; inset:0; z-index:999; display:flex; background:#0d0512; transition:opacity 1s ease 1.2s,visibility 1s ease 1.2s; }
+    #gate-overlay.opened { opacity:0; visibility:hidden; pointer-events:none; }
+    .gate-door { width:50%; height:100%; background:linear-gradient(135deg,#4a0e17 0%,#1f0612 100%); border:4px solid var(--gold); display:flex; align-items:center; justify-content:center; position:relative; transition:transform 1.4s cubic-bezier(.77,0,.175,1); box-shadow:inset 0 0 60px rgba(0,0,0,.8); }
+    .gate-left { transform-origin:left center; border-right:2px solid var(--gold); }
+    .gate-right { transform-origin:right center; border-left:2px solid var(--gold); }
+    #gate-overlay.opened .gate-left { transform:perspective(1200px) rotateY(-105deg); }
+    #gate-overlay.opened .gate-right { transform:perspective(1200px) rotateY(105deg); }
+    .gate-arch-banner { position:absolute; top:12%; left:50%; transform:translateX(-50%); z-index:1001; text-align:center; width:90%; max-width:500px; background:linear-gradient(90deg,#6b111d,#a81c2e,#6b111d); border:3px solid var(--gold); border-radius:50px 50px 10px 10px; padding:16px 20px; box-shadow:0 10px 30px rgba(0,0,0,.7); transition:opacity .6s ease; }
+    #gate-overlay.opened .gate-arch-banner,#gate-overlay.opened .enter-btn-wrap { opacity:0; }
+    .gate-arch-banner h2 { font-family:'Cinzel Decorative',serif; color:var(--gold); font-size:1.5rem; letter-spacing:2px; }
+    .gate-arch-banner p { font-size:.85rem; color:#ffe8b3; }
+    .enter-btn-wrap { position:absolute; top:52%; left:50%; transform:translate(-50%,-50%); z-index:1002; text-align:center; transition:opacity .5s ease; }
+    .enter-btn { background:linear-gradient(45deg,#f5b942,#ffdf85,#d48c1c); color:#2b090e; font-weight:700; font-size:1.1rem; padding:16px 36px; border:0; border-radius:50px; cursor:pointer; box-shadow:0 0 25px rgba(245,185,66,.7); animation:pulseBtn 1.8s infinite; letter-spacing:1px; }
+    @keyframes pulseBtn { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+    .canopy-container { position:relative; width:100%; height:110px; overflow:hidden; z-index:10; }
+    .drape-row { display:flex; width:110%; margin-left:-5%; position:absolute; top:0; }
+    .drape-row.row-2 { top:22px; opacity:.85; transform:scaleX(-1); }
+    .swag { flex:1; height:65px; border-radius:0 0 50% 50% / 0 0 100% 100%; box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 -10px 15px rgba(0,0,0,.25); animation:breezeWave 3.5s ease-in-out infinite alternate; transform-origin:top center; }
+    .swag:nth-child(5n+1){background:linear-gradient(180deg,#ff3b5c,#b81430);animation-delay:0s}
+    .swag:nth-child(5n+2){background:linear-gradient(180deg,#ffbe2e,#d98200);animation-delay:.4s}
+    .swag:nth-child(5n+3){background:linear-gradient(180deg,#00c9a7,#007a65);animation-delay:.8s}
+    .swag:nth-child(5n+4){background:linear-gradient(180deg,#ff6f3c,#c23b0e);animation-delay:1.2s}
+    .swag:nth-child(5n+5){background:linear-gradient(180deg,#9b5de5,#5a249c);animation-delay:1.6s}
+    @keyframes breezeWave { from{transform:skewX(-3deg) scaleY(.96)} to{transform:skewX(3deg) scaleY(1.06)} }
+    .fairy-lights { display:flex; justify-content:space-around; padding-top:72px; }
+    .bulb { width:10px; height:10px; border-radius:50%; background:#fff3b0; box-shadow:0 0 12px #ffd166,0 0 20px #ff9f1c; animation:twinkle 1.5s infinite alternate; }
+    .bulb:nth-child(even){animation-delay:.7s;background:#ffccd5;box-shadow:0 0 12px #ff4d6d}
+    @keyframes twinkle { from{opacity:.4;transform:scale(.85)} to{opacity:1;transform:scale(1.2)} }
+    .container { max-width:1050px; margin:0 auto; padding:10px 18px 60px; text-align:center; }
+    .badge { display:inline-block; background:rgba(245,185,66,.15); border:1px solid var(--gold); color:var(--gold); padding:6px 18px; border-radius:30px; font-size:.85rem; letter-spacing:1.5px; margin-bottom:12px; text-transform:uppercase; }
+    h1.main-title { font-family:'Cinzel Decorative',serif; font-size:clamp(2rem,5vw,3.6rem); background:linear-gradient(to right,#ffd166,#fff,#f5b942); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 4px 25px rgba(245,185,66,.3); line-height:1.2; }
+    .subtitle { font-size:clamp(1rem,2.5vw,1.35rem); color:#f8d7da; margin-top:6px; font-weight:400; letter-spacing:2px; }
+    .date-venue-box { margin:24px auto; background:var(--card-glass); backdrop-filter:blur(10px); border:1px solid rgba(245,185,66,.4); border-radius:16px; padding:18px 24px; max-width:680px; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+    .date-text { font-size:1.35rem; font-weight:700; color:var(--gold); }
+    .venue-text { font-size:.95rem; color:#e2d4ec; margin-top:4px; }
+    .countdown { display:flex; justify-content:center; gap:12px; margin:20px 0 35px; }
+    .time-box { background:rgba(0,0,0,.45); border:1px solid rgba(245,185,66,.35); border-radius:12px; padding:10px 14px; min-width:72px; }
+    .time-box span { display:block; font-size:1.5rem; font-weight:700; color:var(--gold); }
+    .time-box small { font-size:.7rem; text-transform:uppercase; color:#ccc; }
+    .fairground-perspective { margin-top:25px; background:linear-gradient(180deg,rgba(255,255,255,.03) 0%,rgba(245,185,66,.06) 100%); border:1px solid rgba(255,255,255,.12); border-radius:24px; padding:25px 15px; position:relative; }
+    .section-heading { font-size:1rem; color:var(--gold); letter-spacing:1.5px; margin-bottom:18px; text-transform:uppercase; }
+    .main-stage { background:linear-gradient(180deg,#3c096c 0%,#7b2cbf 60%,#240046 100%); border:2px solid var(--gold); border-radius:18px 18px 6px 6px; padding:22px 15px; max-width:580px; margin:0 auto 24px; position:relative; box-shadow:0 0 35px rgba(157,78,221,.5); overflow:hidden; }
+    .spotlight { position:absolute; top:-20px; width:90px; height:160px; background:radial-gradient(ellipse at top,rgba(255,243,176,.45),transparent 75%); transform-origin:top center; animation:sweepLight 4s ease-in-out infinite alternate; pointer-events:none; }
+    .spotlight.left{left:15%}.spotlight.right{right:15%;animation-delay:2s}
+    @keyframes sweepLight { from{transform:rotate(-22deg)} to{transform:rotate(22deg)} }
+    .main-stage h3 { font-family:'Cinzel Decorative',serif; color:#ffd166; font-size:1.3rem; }
+    .main-stage p { font-size:.85rem; color:#f3e8ff; margin-top:4px; }
+    .walkway-grid { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:12px; align-items:stretch; }
+    .stall-column { display:flex; flex-direction:column; gap:10px; }
+    .stall-card { padding:12px 8px; border-radius:10px; font-size:.8rem; font-weight:600; transition:transform .3s ease; }
+    .stall-card:hover { transform:scale(1.04); }
+    .stall-trade { background:rgba(58,134,255,.18); border:1px solid #3a86ff; color:#bde0fe; }
+    .stall-food { background:rgba(255,159,28,.2); border:1px solid #ff9f1c; color:#ffedd8; }
+    .center-plaza { display:flex; flex-direction:column; justify-content:space-between; gap:12px; background:rgba(255,255,255,.04); border-radius:16px; padding:14px 10px; border:1px dashed rgba(245,185,66,.35); }
+    .zone-bubble { background:rgba(214,40,40,.22); border:1px solid #f77f00; border-radius:14px; padding:14px 10px; }
+    .zone-bubble.kids { background:rgba(6,214,160,.16); border-color:#06d6a0; }
+    .zone-bubble h4 { font-size:.9rem; color:#ffd166; margin-bottom:4px; }
+    .zone-bubble p { font-size:.78rem; color:#e0e0e0; }
+    .actions { margin-top:32px; display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+    .btn-action { text-decoration:none; padding:12px 24px; border-radius:50px; font-weight:600; font-size:.92rem; transition:all .3s ease; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
+    .btn-map { background:var(--gold); color:#1f0612; box-shadow:0 5px 20px rgba(245,185,66,.4); }
+    .btn-share { background:transparent; color:#fff; border:1.5px solid var(--gold); }
+    .btn-action:hover { transform:translateY(-3px); }
+    footer { margin-top:40px; font-size:.8rem; color:#9d8ca8; }
+    button:focus-visible,a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+    @media(max-width:650px) {
+      .walkway-grid { grid-template-columns:1fr; }
+      .stall-column { flex-direction:row; flex-wrap:wrap; justify-content:center; }
+      .stall-card { flex:1 1 42%; }
+      .date-text { font-size:1.08rem; }
+      .countdown { gap:6px; }
+      .time-box { min-width:0; flex:1; padding:9px 5px; }
+      .time-box span { font-size:1.25rem; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gate-overlay" aria-label="Festival entrance">
+    <div class="gate-arch-banner"><h2>ULLAS 365</h2><p>FOOD &amp; TRADE FESTIVAL 2027</p></div>
+    <div class="enter-btn-wrap"><button class="enter-btn" type="button" onclick="openFestivalGate()">✨ Enter Festival Gate ✨</button></div>
+    <div class="gate-door gate-left" aria-hidden="true"></div><div class="gate-door gate-right" aria-hidden="true"></div>
+  </div>
+  <div class="canopy-container" aria-hidden="true">
+    <div class="drape-row"><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div></div>
+    <div class="drape-row row-2"><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div></div>
+    <div class="fairy-lights"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+  </div>
+  <main class="container">
+    <div class="badge">You Are Cordially Invited</div>
+    <h1 class="main-title">ULLAS 365</h1>
+    <div class="subtitle">FOOD &amp; TRADE FESTIVAL 2027</div>
+    <div class="date-venue-box">
+      <div class="date-text">📅 23rd January – 31st January, 2027</div>
+      <div class="venue-text">📍 B.S.A. Ground, Jiaganj, Murshidabad (Sripat Singh College New Building Road)</div>
+    </div>
+    <div class="countdown" id="countdown" aria-label="Time until festival begins" aria-live="off">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+      <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+    </div>
+    <div class="fairground-perspective">
+      <div class="section-heading">🎪 Festival Arena &amp; Attractions</div>
+      <div class="main-stage"><div class="spotlight left"></div><div class="spotlight right"></div><h3>🎭 MAIN STAGE</h3><p>Celebrity Performances • Live Music • Cultural Nights</p></div>
+      <div class="walkway-grid">
+        <div class="stall-column">
+          <div class="stall-card stall-trade">🛍️ Trade Stalls<br><small>Fashion, Handicrafts &amp; Lifestyle</small></div>
+          <div class="stall-card stall-food">🍛 Food &amp; Tea<br><small>Authentic Bengali &amp; Street Flavours</small></div>
+          <div class="stall-card stall-trade">🎁 Brand Expo<br><small>Home Decor &amp; Exclusive Deals</small></div>
+        </div>
+        <div class="center-plaza">
+          <div class="zone-bubble"><h4>🎤 Live Activity &amp; Adda Zone</h4><p>Street Play (Live Natok), Live Quiz &amp; Guitar Open Mic</p></div>
+          <div class="zone-bubble kids"><h4>🎡 Kids Zone &amp; Rides</h4><p>Fun Rides, Games &amp; Child Activity Arena</p></div>
+          <div style="font-size:.78rem;color:#ffd166">🚗 Dedicated Inside-Ground Car, Bike &amp; Cycle Parking Available</div>
+        </div>
+        <div class="stall-column">
+          <div class="stall-card stall-trade">🛍️ Trade Stalls<br><small>Electronics, Books &amp; Artisan Crafts</small></div>
+          <div class="stall-card stall-food">☕ Food &amp; Tea<br><small>Kebabs, Biryani, Desserts &amp; Tea</small></div>
+          <div class="stall-card stall-trade">✨ 30 Grand Stalls<br><small>15 Left + 15 Right Promenade</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn-action btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=BSA+Ground+Jiaganj+Murshidabad" target="_blank" rel="noopener noreferrer">📍 Open Ground Location</a>
+      <button class="btn-action btn-share" type="button" onclick="shareInvite()">📲 Share Invitation</button>
+    </div>
+    <footer>Organized by Ullas 365 • B.S.A. Ground, Jiaganj, Murshidabad</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function openFestivalGate() {
+      document.getElementById('gate-overlay').classList.add('opened');
+      if (typeof confetti === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        confetti({particleCount:90,spread:80,origin:{y:.6},colors:['#f5b942','#ff3b5c','#00c9a7','#ffffff']});
+      }
+    }
+    const eventStart = new Date('2027-01-23T11:00:00+05:30').getTime();
+    const eventEnd = new Date('2027-02-01T00:00:00+05:30').getTime();
+    const countdown = document.getElementById('countdown');
+    function updateCountdown() {
+      const now = Date.now();
+      if (now >= eventStart && now < eventEnd) {
+        countdown.innerHTML = '<div class="badge">🎉 Festival is Live!</div>';
+        return;
+      }
+      if (now >= eventEnd) {
+        countdown.innerHTML = '<div class="badge">Festival has ended. Thank you!</div>';
+        return;
+      }
+      const diff = eventStart - now;
+      document.getElementById('days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('hours').textContent = Math.floor(diff / 3600000 % 24);
+      document.getElementById('mins').textContent = Math.floor(diff / 60000 % 60);
+      document.getElementById('secs').textContent = Math.floor(diff / 1000 % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+    async function shareInvite() {
+      const shareData = {title:'ULLAS 365 — Food & Trade Festival 2027',text:'You are invited to ULLAS 365 Food & Trade Festival (23rd - 31st Jan 2027) at B.S.A. Ground, Jiaganj!',url:window.location.href};
+      try {
+        if (navigator.share) { await navigator.share(shareData); return; }
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          alert('Invitation link copied! Share it on WhatsApp.');
+          return;
+        }
+        window.prompt('Copy this invitation link:',window.location.href);
+      } catch (error) {
+        if (error && error.name !== 'AbortError') window.prompt('Copy this invitation link:',window.location.href);
+      }
+    }
+  </script>
+</body>
+</html>
