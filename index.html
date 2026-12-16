@@ -23,12 +23,12 @@
 #lookHint{position:absolute;right:18px;bottom:28px;font-size:10px;color:#fff;background:#38281899;padding:8px 10px}
 #loading{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#f7edda;color:#55391f;font:600 13px 'DM Sans';letter-spacing:.1em}
 @media(max-width:600px){.intro-card{padding:22px 18px}.hint{bottom:118px;font-size:10px}.topbar{top:9px;left:9px;right:9px}.brand{padding:7px 9px}.brand strong{font-size:12px}.hud-btn{padding:8px 9px;font-size:10px}#lookHint{bottom:28px;right:12px}}
-</style>
 #countdownBox{position:fixed;top:14px;right:14px;z-index:4;display:none;min-width:148px;text-align:center;background:#fff9edee;border:1px solid #b88a54;padding:9px 12px;box-shadow:0 5px 18px #36230f22;color:#51371f;pointer-events:none}
 #countdownDate{font:700 15px Cinzel,serif;letter-spacing:.12em}
 #countdownClock{font:700 17px 'DM Sans',sans-serif;letter-spacing:.08em;margin-top:3px}
 #countdownLabel{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#85613b;margin-top:2px}
 @media(max-width:600px){#countdownBox{top:58px;right:9px;min-width:122px;padding:7px 9px}#countdownDate{font-size:13px}#countdownClock{font-size:15px}}
+</style>
 </head>
 <body>
 <div id="world"></div>
@@ -43,9 +43,11 @@
 </div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm';
 const root=document.getElementById('world'),loading=document.getElementById('loading');
-let scene,camera,renderer,entered=false,yaw=0,pitch=0,dragging=false,lastX=0,lastY=0;
+let scene,camera,renderer,entered=false,controlsReady=false,yaw=0,pitch=0,dragging=false,lastX=0,lastY=0;
 const keys={forward:false,back:false,left:false,right:false};
+const animatedCloth=[];
 const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function cyl(parent,r1,r2,h,material,x,y,z,segments=12){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
@@ -117,7 +119,7 @@ function buildCanopy(){
    for(let ix=0;ix<=nx;ix++){const u=ix/nx,x=side*(.25+u*10.9);for(let iy=0;iy<=ny;iy++){const v=iy/ny;const y=11.5-2.25*v-.55*Math.sin(v*Math.PI/2)+.13*Math.sin(u*10+i)*v;const zz=z+(v-.5)*1.25;positions.push(x,y,zz);}}
    for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++){const a=ix*(ny+1)+iy,b=a+ny+1;indices.push(a,b,a+1,b,b+1,a+1);}
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();
-   const cloth=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:.92}));cloth.castShadow=true;cloth.receiveShadow=true;scene.add(cloth);
+   const cloth=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:.92}));cloth.castShadow=true;cloth.receiveShadow=true;scene.add(cloth);animatedCloth.push(cloth);
    line(scene,[[side*.25,11.5,z-.62],[side*5.2,10.35,z-.62],[side*11.15,8.7,z-.62]],.035,mat('#f7e0b8',.6,.12));
   }
  }
@@ -182,18 +184,31 @@ function init(){
   countdownLabel.textContent=left===0?'FESTIVAL IS OPEN':'OPENS IN';
  }
  updateFestivalCountdown();setInterval(updateFestivalCountdown,1000);
- document.getElementById('enter').addEventListener('click',()=>{if(entered)return;entered=true;document.getElementById('intro').style.display='none';document.getElementById('hud').style.display='block';countdownBox.style.display='block';gate.doors.forEach(({pivot,side})=>{pivot.rotation.y=side*1.22;});});
+ document.getElementById('enter').addEventListener('click',()=>{
+  if(entered)return;entered=true;
+  document.getElementById('enter').disabled=true;
+  document.getElementById('intro').style.display='none';
+  document.getElementById('hud').style.display='block';countdownBox.style.display='block';
+  const tl=gsap.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{controlsReady=true;}});
+  tl.to(gate.doors.map(d=>d.pivot),{duration:2.15,rotationY:(i)=>gate.doors[i].side*1.22,stagger:.08},0)
+    .to(camera.position,{duration:2.8,z:5.6,ease:'power2.inOut'},.25)
+    .to(camera.position,{duration:1.1,y:1.82,ease:'sine.inOut'},1.3);
+  gsap.fromTo('#hud .topbar',{y:-22,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,delay:1.4,ease:'power2.out'});
+  gsap.fromTo('#movePad',{x:-24,autoAlpha:0},{x:0,autoAlpha:1,duration:.7,delay:2,ease:'power2.out'});
+  gsap.fromTo('#countdownBox',{y:-18,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,delay:1.5,ease:'power2.out'});
+ });
  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.forward=true;if(k==='s'||k==='arrowdown')keys.back=true;if(k==='a'||k==='arrowleft')keys.left=true;if(k==='d'||k==='arrowright')keys.right=true;});
  window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.forward=false;if(k==='s'||k==='arrowdown')keys.back=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false;});
  const el=renderer.domElement;
- el.addEventListener('pointerdown',e=>{if(!entered)return;dragging=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);});
+ el.addEventListener('pointerdown',e=>{if(!controlsReady)return;dragging=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);});
  el.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-.85,Math.min(.85,pitch-dy*.003));});
  el.addEventListener('pointerup',()=>dragging=false);el.addEventListener('pointercancel',()=>dragging=false);
  document.querySelectorAll('[data-move]').forEach(b=>{const key=b.dataset.move;const on=()=>keys[key]=true,off=()=>keys[key]=false;b.addEventListener('pointerdown',e=>{e.preventDefault();on();b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off));});
- document.getElementById('reset').onclick=()=>{camera.position.set(0,1.72,16);yaw=0;pitch=0};
+ document.getElementById('reset').onclick=()=>{gsap.to(camera.position,{x:0,y:1.72,z:5.6,duration:1.1,ease:'power2.inOut'});yaw=0;pitch=0};
  document.getElementById('share').onclick=async()=>{const data={title:'ULLAS 365 — Food & Trade Festival 2027',text:'Explore the ULLAS 365 festival ground in 3D.',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copied');}}catch(e){}};
  const clock=new THREE.Clock();
- function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(entered){const speed=keys.forward||keys.back||keys.left||keys.right?dt*7:0;const forward=(keys.forward?1:0)-(keys.back?1:0);const side=(keys.right?1:0)-(keys.left?1:0);camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;camera.position.x=Math.max(-12,Math.min(12,camera.position.x));camera.position.z=Math.max(-76,Math.min(18,camera.position.z));camera.rotation.set(pitch,yaw,0,'YXZ');}renderer.render(scene,camera);}
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(controlsReady){const speed=keys.forward||keys.back||keys.left||keys.right?dt*7:0;const forward=(keys.forward?1:0)-(keys.back?1:0);const side=(keys.right?1:0)-(keys.left?1:0);camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;camera.position.x=Math.max(-12,Math.min(12,camera.position.x));camera.position.z=Math.max(-76,Math.min(18,camera.position.z));camera.rotation.set(pitch,yaw,0,'YXZ');}renderer.render(scene,camera);}
+ animatedCloth.forEach((cloth,i)=>{gsap.to(cloth.rotation,{z:(i%2?1:-1)*.012,duration:2.4+(i%4)*.35,yoyo:true,repeat:-1,ease:'sine.inOut',delay:i*.12});});
  animate();window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));});
  loading.remove();
 }
