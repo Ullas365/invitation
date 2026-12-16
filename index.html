@@ -17,20 +17,19 @@
     :root { --gold:#f5b942; --deep-red:#8b1e24; --royal-bg:#120818; --card-glass:rgba(255,255,255,.08); }
     * { margin:0; padding:0; box-sizing:border-box; }
     body { font-family:'Poppins',sans-serif; background:radial-gradient(circle at top,#2b1038 0%,#120818 65%,#09040c 100%); color:#fff; overflow-x:hidden; min-height:100vh; }
-    #gate-overlay { position:fixed; inset:0; z-index:999; display:flex; background:#0d0512; transition:opacity 1s ease 1.2s,visibility 1s ease 1.2s; }
+    #gate-overlay { position:fixed; inset:0; z-index:999; overflow:hidden; display:grid; place-items:center; isolation:isolate; background:radial-gradient(ellipse at 50% 42%,#42200f 0%,#170b10 48%,#050409 100%); transition:opacity .9s ease 1.35s,visibility .9s ease 1.35s; }
+    #gate-overlay::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 50% 100%,rgba(245,185,66,.16),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 25%,transparent 75%,rgba(0,0,0,.35)); }
     #gate-overlay.opened { opacity:0; visibility:hidden; pointer-events:none; }
-    .gate-door { width:50%; height:100%; background:linear-gradient(135deg,#4a0e17 0%,#1f0612 100%); border:4px solid var(--gold); display:flex; align-items:center; justify-content:center; position:relative; transition:transform 1.4s cubic-bezier(.77,0,.175,1); box-shadow:inset 0 0 60px rgba(0,0,0,.8); }
-    .gate-left { transform-origin:left center; border-right:2px solid var(--gold); }
-    .gate-right { transform-origin:right center; border-left:2px solid var(--gold); }
-    #gate-overlay.opened .gate-left { transform:perspective(1200px) rotateY(-105deg); }
-    #gate-overlay.opened .gate-right { transform:perspective(1200px) rotateY(105deg); }
-    .gate-arch-banner { position:absolute; top:12%; left:50%; transform:translateX(-50%); z-index:1001; text-align:center; width:90%; max-width:500px; background:linear-gradient(90deg,#6b111d,#a81c2e,#6b111d); border:3px solid var(--gold); border-radius:50px 50px 10px 10px; padding:16px 20px; box-shadow:0 10px 30px rgba(0,0,0,.7); transition:opacity .6s ease; }
-    #gate-overlay.opened .gate-arch-banner,#gate-overlay.opened .enter-btn-wrap { opacity:0; }
-    .gate-arch-banner h2 { font-family:'Cinzel Decorative',serif; color:var(--gold); font-size:1.5rem; letter-spacing:2px; }
-    .gate-arch-banner p { font-size:.85rem; color:#ffe8b3; }
-    .enter-btn-wrap { position:absolute; top:52%; left:50%; transform:translate(-50%,-50%); z-index:1002; text-align:center; transition:opacity .5s ease; }
-    .enter-btn { background:linear-gradient(45deg,#f5b942,#ffdf85,#d48c1c); color:#2b090e; font-weight:700; font-size:1.1rem; padding:16px 36px; border:0; border-radius:50px; cursor:pointer; box-shadow:0 0 25px rgba(245,185,66,.7); animation:pulseBtn 1.8s infinite; letter-spacing:1px; }
-    @keyframes pulseBtn { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+    #gate3d { position:absolute; inset:0; width:100%; height:100%; display:block; }
+    .gate-ui { position:relative; z-index:3; width:min(90vw,560px); margin-top:38vh; text-align:center; pointer-events:none; text-shadow:0 3px 20px #000; }
+    .gate-kicker { color:#f6d58c; font-size:.68rem; letter-spacing:.34em; text-transform:uppercase; margin-bottom:12px; }
+    .gate-title { font-family:'Cinzel Decorative',serif; color:#ffe4a3; font-size:clamp(1.6rem,6vw,3rem); letter-spacing:.1em; line-height:1.1; }
+    .gate-subtitle { color:#f5dfbd; font-size:.72rem; letter-spacing:.24em; margin-top:10px; }
+    .enter-btn-wrap { margin-top:30px; pointer-events:auto; }
+    .enter-btn { position:relative; overflow:hidden; background:linear-gradient(120deg,#7d4b1e,#e6bd72 48%,#8d5a25); color:#1b1008; font-weight:700; font-size:.75rem; padding:15px 34px; border:1px solid #f8e1aa; border-radius:3px; cursor:pointer; box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 28px rgba(230,189,114,.22); letter-spacing:.22em; text-transform:uppercase; }
+    .enter-btn:hover { filter:brightness(1.15); transform:translateY(-2px); }
+    .gate-note { color:rgba(255,235,197,.66); font-size:.62rem; letter-spacing:.16em; margin-top:14px; }
+    @media(max-width:600px){ .gate-ui{margin-top:42vh}.gate-title{font-size:1.8rem}.gate-subtitle{font-size:.58rem} }
     .canopy-container { position:relative; width:100%; height:110px; overflow:hidden; z-index:10; }
     .drape-row { display:flex; width:110%; margin-left:-5%; position:absolute; top:0; }
     .drape-row.row-2 { top:22px; opacity:.85; transform:scaleX(-1); }
@@ -99,9 +98,14 @@
 <body>
   <noscript><style>#gate-overlay{display:none!important}</style></noscript>
   <div id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-label="Festival entrance">
-    <div class="gate-arch-banner"><h2 id="gate-title">ULLAS 365</h2><p>FOOD &amp; TRADE FESTIVAL 2027</p></div>
-    <div class="enter-btn-wrap"><button class="enter-btn" type="button" onclick="openFestivalGate()">✨ Enter Festival Gate ✨</button></div>
-    <div class="gate-door gate-left" aria-hidden="true"></div><div class="gate-door gate-right" aria-hidden="true"></div>
+    <canvas id="gate3d" aria-hidden="true"></canvas>
+    <div class="gate-ui">
+      <div class="gate-kicker">A celebration of culture, food &amp; commerce</div>
+      <h2 class="gate-title" id="gate-title">ULLAS 365</h2>
+      <p class="gate-subtitle">FOOD &amp; TRADE FESTIVAL · 2027</p>
+      <div class="enter-btn-wrap"><button class="enter-btn" type="button" onclick="openFestivalGate()">Enter the celebration</button></div>
+      <p class="gate-note">23 JAN — 31 JAN · JIAGANJ, MURSHIDABAD</p>
+    </div>
   </div>
   <div class="canopy-container" aria-hidden="true">
     <div class="drape-row"><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div></div>
@@ -156,6 +160,7 @@
     mainContent.inert = true;
     function openFestivalGate() {
       if (gateOverlay.classList.contains('opened')) return;
+      gateOverlay.dispatchEvent(new Event('festival-gate-open'));
       gateOverlay.classList.add('opened');
       mainContent.removeAttribute('inert');
       mainContent.focus({preventScroll:true});
@@ -213,6 +218,95 @@
       } catch (error) {
         if (error && error.name !== 'AbortError') window.prompt('Copy this invitation link:',window.location.href);
       }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+    const canvas = document.getElementById('gate3d');
+    const overlay = document.getElementById('gate-overlay');
+    if (canvas && overlay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x10080b);
+        scene.fog = new THREE.FogExp2(0x10080b, 0.035);
+        const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
+        camera.position.set(0, 3.3, 13.5);
+        camera.lookAt(0, 2.3, 0);
+        const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+        renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
+        renderer.setSize(innerWidth,innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        scene.add(new THREE.HemisphereLight(0xffdfb0,0x16090c,2.0));
+        const key = new THREE.DirectionalLight(0xffd28a,4.2);
+        key.position.set(-4,9,8); key.castShadow=true; key.shadow.mapSize.set(1024,1024); scene.add(key);
+        const warm = new THREE.PointLight(0xff9b38,95,18); warm.position.set(0,4,4); scene.add(warm);
+        const gold = new THREE.MeshStandardMaterial({color:0xc18a3b,metalness:.82,roughness:.27});
+        const goldBright = new THREE.MeshStandardMaterial({color:0xffd98c,metalness:.72,roughness:.22,emissive:0x4b2608});
+        const wood = new THREE.MeshStandardMaterial({color:0x40151b,metalness:.22,roughness:.42});
+        const darkWood = new THREE.MeshStandardMaterial({color:0x210b12,metalness:.18,roughness:.5});
+        const stone = new THREE.MeshStandardMaterial({color:0x4b2a22,metalness:.28,roughness:.65});
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x130b0d,roughness:.9}));
+        floor.rotation.x=-Math.PI/2; floor.position.y=-.05; floor.position.z=-5; floor.receiveShadow=true; scene.add(floor);
+        const gate = new THREE.Group(); scene.add(gate);
+        function box(parent,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+        // Monumental stone piers and lintel
+        box(gate,.62,7.2,.95,stone,-3.25,3.55,0); box(gate,.62,7.2,.95,stone,3.25,3.55,0);
+        box(gate,7.1,.62,1.05,stone,0,7.1,0);
+        box(gate,7.55,.18,1.25,gold,0,7.45,0);
+        // Twin doors pivot on the outer edges
+        const left = new THREE.Group(), right = new THREE.Group();
+        left.position.set(-2.92,0,.42); right.position.set(2.92,0,.42);
+        gate.add(left,right);
+        function makeDoor(parent,sign){
+          box(parent,2.9,5.95,.34,wood,sign*1.45,3.0,0);
+          box(parent,2.64,5.62,.12,gold,sign*1.45,3.0,.22);
+          box(parent,2.43,5.38,.10,darkWood,sign*1.45,3.0,.30);
+          // Raised inset panels
+          for(let y of [1.65,4.25]){
+            box(parent,1.78,2.05,.12,wood,sign*1.45,y,.39);
+            box(parent,1.58,1.84,.08,gold,sign*1.45,y,.47);
+            box(parent,1.39,1.65,.08,darkWood,sign*1.45,y,.53);
+            const med = new THREE.Mesh(new THREE.OctahedronGeometry(.36,0),goldBright);
+            med.position.set(sign*1.45,y,.66); med.rotation.z=Math.PI/4; med.castShadow=true; parent.add(med);
+          }
+          // Vertical brass rails and studs
+          for(let x of [sign*.28,sign*2.62]) box(parent,.075,5.7,.09,goldBright,x,3,.56);
+          for(let y=.55;y<5.8;y+=.48){const stud=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),goldBright);stud.position.set(sign*1.45,y,.62);parent.add(stud);}
+          const handle=new THREE.Mesh(new THREE.TorusGeometry(.13,.035,8,18),goldBright);handle.position.set(sign*2.25,3,.68);parent.add(handle);
+        }
+        makeDoor(left,1); makeDoor(right,-1);
+        // Ornamental arch crown
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(2.55,.13,12,64,Math.PI),goldBright);
+        arch.position.set(0,5.65,.1); arch.rotation.z=Math.PI; gate.add(arch);
+        for(let i=0;i<9;i++){const a=Math.PI-(i/8)*Math.PI;const bead=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),goldBright);bead.position.set(Math.cos(a)*2.55,5.65+Math.sin(a)*2.55,.2);gate.add(bead);}
+        // Crest and hanging lanterns
+        const crest=new THREE.Mesh(new THREE.OctahedronGeometry(.42,1),goldBright);crest.position.set(0,7.95,.2);gate.add(crest);
+        for(const x of [-3.9,3.9]){const lamp=new THREE.PointLight(0xffb64c,35,7);lamp.position.set(x,5.8,1.3);scene.add(lamp);const cage=box(gate,.22,.5,.22,gold,x,5.8,1.1);const glow=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),new THREE.MeshBasicMaterial({color:0xffd47a}));glow.position.set(x,5.8,1.3);gate.add(glow);}
+        // Perspective approach path
+        for(let i=0;i<12;i++){const tile=box(scene,5.4,.035,.7,new THREE.MeshStandardMaterial({color:i%2?0x3b2118:0x29150f,roughness:.8}),0,-.015,-1.2-i*.85);tile.position.z=-1.2-i*.85;}
+        // Floating firefly lights
+        const particles=new THREE.Group();scene.add(particles);
+        for(let i=0;i<85;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.018+Math.random()*.025,6,6),new THREE.MeshBasicMaterial({color:i%3?0xffc66e:0xffe7b0}));p.position.set((Math.random()-.5)*13,Math.random()*8,Math.random()*2-3);particles.add(p);}
+        let opening=false,openedAt=0,frame=0;
+        window.addEventListener('festival-gate-open',()=>{opening=true;openedAt=performance.now();});
+        const clock=new THREE.Clock();
+        function animate(){
+          if(!renderer.domElement.isConnected)return;
+          requestAnimationFrame(animate); const t=clock.getElapsedTime(); frame++;
+          particles.rotation.y=Math.sin(t*.12)*.08;
+          particles.children.forEach((p,i)=>{p.position.y+=Math.sin(t*1.1+i)*.0009;p.material.opacity=.65+.35*Math.sin(t*2+i);});
+          if(!opening){camera.position.x=Math.sin(t*.18)*.12;camera.position.y=3.3+Math.sin(t*.3)*.045;camera.lookAt(0,2.6,0);}
+          else {const p=Math.min((performance.now()-openedAt)/1550,1);const ease=1-Math.pow(1-p,3);left.rotation.y=-ease*1.38;right.rotation.y=ease*1.38;camera.position.z=13.5-ease*3.2;camera.position.y=3.3+ease*.15;camera.lookAt(0,2.8,0);}
+          renderer.render(scene,camera);
+        }
+        animate();
+        addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));});
+      } catch(err) { console.warn('3D entrance unavailable; showing static entrance.',err); }
     }
   </script>
 </body>
