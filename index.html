@@ -197,7 +197,9 @@
       document.getElementById('secs').textContent = Math.floor(diff / 1000 % 60);
     }
     updateCountdown();
-    countdownTimer = setInterval(updateCountdown,1000);
+    if (countdownState === 'waiting') {
+      countdownTimer = setInterval(updateCountdown,1000);
+    }
     async function shareInvite() {
       const shareData = {title:'ULLAS 365 — Food & Trade Festival 2027',text:'You are invited to ULLAS 365 Food & Trade Festival (23rd - 31st Jan 2027) at B.S.A. Ground, Jiaganj!',url:window.location.href};
       try {
