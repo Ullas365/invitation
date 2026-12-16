@@ -54,78 +54,77 @@ function cyl(parent,r1,r2,h,material,x,y,z,segments=12){const m=new THREE.Mesh(n
 function line(parent,points,r,material){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(24,points.length*5),r,8,false),material);mesh.castShadow=true;parent.add(mesh);return mesh}
 function buildGate(){
  const g=new THREE.Group();scene.add(g);g.position.set(0,0,10);
- const stone=mat('#d6c2a0'),stoneShade=mat('#9c805d'),iron=mat('#242629',.28,.82),ironGold=mat('#a8793c',.3,.78);
- // mansion-like piers
- for(const x of [-4.25,4.25]){
-  box(g,.9,7.4,1.05,stone,x,3.7,0);box(g,1.12,.28,1.25,stoneShade,x,6.95,0);box(g,1.35,.38,1.45,stone,x,7.25,0);
-  box(g,.72,.16,1.12,ironGold,x,7.48,0);
-  for(let y=1.1;y<6.7;y+=1.05)box(g,.98,.045,1.08,stoneShade,x,y,0);
-  cyl(g,.2,.27,.55,stoneShade,x,7.72,0,8);
-  const fin=cyl(g,.015,.22,.62,stoneShade,x,8.3,0,8);fin.rotation.z=Math.PI;
-  const ball=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),ironGold);ball.position.set(x,8.68,0);g.add(ball);
+ const stone=mat('#d8c7a8'),stoneDark=mat('#a58b69'),iron=mat('#171a1c',.24,.88),gold=mat('#a77a42',.3,.78);
+ for(const x of [-4.3,4.3]){
+  box(g,1.05,7.35,1.25,stone,x,3.65,0);box(g,1.22,.22,1.42,stoneDark,x,6.85,0);box(g,1.42,.42,1.62,stone,x,7.16,0);
+  box(g,.9,.12,1.3,gold,x,7.43,0);
+  for(let y=1;y<6.7;y+=.95)box(g,1.12,.045,1.28,stoneDark,x,y,0);
+  box(g,.18,.7,.18,gold,x,7.85,0);const fin=new THREE.Mesh(new THREE.SphereGeometry(.24,18,12),gold);fin.position.set(x,8.35,0);g.add(fin);
  }
- box(g,8.7,.42,1.1,stone,0,7.2,0);box(g,8.2,.16,1.18,ironGold,0,7.48,0);
- // arched crest over gate
- line(g,[[-3.75,7.5,.1],[-3.1,8.05,.1],[-2.1,8.48,.1],[0,8.7,.1],[2.1,8.48,.1],[3.1,8.05,.1],[3.75,7.5,.1]],.11,iron);
+ box(g,8.65,.42,1.28,stone,0,7.2,0);box(g,8.2,.14,1.34,gold,0,7.49,0);
+ line(g,[[-3.8,7.55,.12],[-3.2,8.05,.12],[-2,8.48,.12],[0,8.72,.12],[2,8.48,.12],[3.2,8.05,.12],[3.8,7.55,.12]],.105,iron);
  const doors=[];
  for(const side of [-1,1]){
-  const pivot=new THREE.Group();pivot.position.set(side*3.78,0,.3);g.add(pivot);doors.push({pivot,side});
-  const leaf=new THREE.Group();pivot.add(leaf);leaf.position.x=-side*1.89;
-  box(leaf,3.78,6.2,.16,iron,-side*1.89,3.15,0);
-  // perimeter frame
-  for(const x of [-3.65,-.13])box(leaf,.13,6.25,.22,ironGold,x,3.15,.15);
-  for(const y of [.18,6.12])box(leaf,3.7,.14,.22,ironGold,-1.89,y,.15);
-  // dense vertical grille rods with spear tips
-  for(let i=0;i<=12;i++){const x=-3.62+i*.288;box(leaf,.045,5.55,.055,iron,x,3.1,.22);cyl(leaf,.015,.07,.24,ironGold,x,5.98,.22,4);}
-  // horizontal rails
-  for(const y of [1.1,3.05,5.05])box(leaf,3.72,.12,.16,ironGold,-1.89,y,.25);
-  // scrollwork ornaments, mirrored curls
-  for(const cx of [-2.85,-1.9,-.95]){
-   const pts=[];for(let k=0;k<=24;k++){const a=k/24*Math.PI*2;const rad=.36*(1-k/30);pts.push([cx+rad*Math.cos(a),3.9+rad*Math.sin(a),.34]);}
-   line(leaf,pts,.035,ironGold);
-  }
-  // central medallion
-  const med=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),ironGold);med.position.set(-side*1.89,3.1,.42);leaf.add(med);
+  const pivot=new THREE.Group();pivot.position.set(side*3.78,0,.32);g.add(pivot);doors.push({pivot,side});
+  const leaf=new THREE.Group();pivot.add(leaf);leaf.position.x=-side*1.88;
+  // Open wrought-iron framework: no opaque backing panel.
+  for(const xx of [-3.72,-.04])box(leaf,.16,6.25,.22,iron,xx,3.12,0);
+  for(const yy of [.12,1.05,3.1,5.15,6.18])box(leaf,3.78,.14,.24,iron, -1.88,yy,0);
+  for(let i=0;i<=13;i++){const xx=-3.62+i*.288;box(leaf,.055,5.95,.075,iron,xx,3.12,.04);const spear=new THREE.Mesh(new THREE.ConeGeometry(.075,.24,4),gold);spear.position.set(xx,6.18,.05);leaf.add(spear);}
+  for(const yy of [1.8,4.35])for(let i=0;i<7;i++){const xx=-3.35+i*.48;box(leaf,.045,.52,.08,gold,xx,yy,.08);}
+  for(const cx of [-2.95,-1.9,-.85]){const pts=[];for(let k=0;k<=32;k++){const a=k/32*Math.PI*2,r=.34*(1-k/50);pts.push([cx+r*Math.cos(a),3.55+r*Math.sin(a),.12]);}line(leaf,pts,.045,gold);}
+  const med=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),gold);med.position.set(-side*1.88,3.1,.2);leaf.add(med);
  }
  return {g,doors};
 }
+
 function buildStall(x,z,label,kind,index){
- const group=new THREE.Group();scene.add(group);group.position.set(x,0,z);group.rotation.y=x<0?Math.PI:0;
- const wood=mat(kind==='food'?'#8c5735':'#526b65'),cream=mat('#f6e8ca'),trim=mat('#d6ad69',.42,.25);
- box(group,3.35,2.45,.18,wood,0,1.23,0);box(group,3.55,.16,2.0,trim,0,2.5,-.15);
- // counter facing walkway (towards center)
- box(group,3.4,.85,.72,cream,0,.48,.95);box(group,3.5,.12,.78,trim,0,.95,.95);
- // open service window dark inset
- box(group,2.6,1.12,.05,mat('#392b21'),0,1.72,.12);
- // fabric awning
- const awning=mat(index%2?'#c95c45':'#2f8a80');
- box(group,3.7,.14,1.2,awning,0,2.63,.55);
- for(let i=0;i<8;i++){const stripe=box(group,.045,.17,1.18,cream,-1.78+i*.51,2.64,.56);}
- // signboard
- box(group,2.65,.48,.12,trim,0,2.95,-.02);box(group,2.52,.34,.08,wood,0,2.95,.06);
- // sign text via canvas
- const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#fff0d1';ctx.font='bold 43px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label.toUpperCase(),256,48);
- const tex=new THREE.CanvasTexture(c);const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.45,.42),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));sign.position.set(0,2.95,.115);if(x<0)sign.rotation.y=Math.PI;group.add(sign);
- // corner posts and hanging bulbs
- for(const px of [-1.62,1.62]){cyl(group,.055,.055,2.65,trim,px,1.3,.18,8);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xffe1a0}));bulb.position.set(px,2.18,.28);group.add(bulb);}
+ const group=new THREE.Group();scene.add(group);group.position.set(x,0,z);
+ // Turn each shop front inward toward the promenade.
+ group.rotation.y=x<0?Math.PI/2:-Math.PI/2;
+ const timber=mat(kind==='food'?'#74452f':'#315e54'),cream=mat('#f2e5c9'),brass=mat('#c99b59',.34,.32),shadow=mat('#241b16');
+ box(group,3.35,2.55,.18,timber,0,1.28,0);
+ box(group,3.55,.16,2.05,brass,0,2.62,-.18);
+ box(group,3.15,.13,1.15,mat('#9c7042'),0,2.67,.36);
+ // service opening with proper frame and depth
+ box(group,2.72,1.25,.055,shadow,0,1.76,.105);
+ for(const xx of [-1.43,1.43])box(group,.12,1.48,.16,brass,xx,1.78,.16);
+ box(group,2.98,.12,.18,brass,0,2.5,.16);
+ box(group,2.98,.12,.18,brass,0,1.02,.16);
+ // broad customer counter
+ box(group,3.48,.84,.82,cream,0,.48,.92);box(group,3.6,.13,.9,brass,0,.94,.92);
+ // roof fascia and striped awning
+ box(group,3.75,.2,1.35,kind==='food'?mat('#bd6749'):mat('#277a70'),0,2.72,.56);
+ for(let i=0;i<9;i++)box(group,.035,.21,1.32,cream,-1.82+i*.455,2.72,.57);
+ // fascia sign with crisp readable label
+ box(group,2.8,.55,.16,brass,0,3.08,-.02);box(group,2.64,.39,.08,timber,0,3.08,.08);
+ const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#fff0d1';ctx.font='bold 39px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label.toUpperCase(),256,48);
+ const tex=new THREE.CanvasTexture(c);const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.52,.36),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));sign.position.set(0,3.08,.13);group.add(sign);
+ for(const px of [-1.62,1.62]){box(group,.11,2.8,.12,brass,px,1.38,.2);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.095,12,10),new THREE.MeshStandardMaterial({color:'#ffe0a1',emissive:'#f7b75c',emissiveIntensity:.45}));bulb.position.set(px,2.2,.28);group.add(bulb);}
+ // product silhouettes visible from the walkway
+ if(kind==='food'){for(let i=0;i<4;i++){const dish=new THREE.Mesh(new THREE.CylinderGeometry(.22,.25,.09,18),mat(i%2?'#d7a34e':'#b85b3d'));dish.position.set(-1.05+i*.7,1.03,.92);group.add(dish);}}
+ else{for(let i=0;i<3;i++){const obj=box(group,.34,.52,.22,mat(['#c28c58','#8a9a78','#a86d65'][i]),-.75+i*.75,1.25,.72);obj.rotation.z=(i-1)*.12;}}
 }
+
 function buildCanopy(){
- const colors=['#df6554','#e5b84e','#4c9a8b','#e18a4c','#6d82ad','#d77b9b'];
- // Separate cloth ribbons start along one raised central ridge and descend toward each shop-side eave.
- for(let i=0;i<9;i++){
-  const z=5-i*5.3, color=colors[i%colors.length],nx=22,ny=5;
+ const colors=['#d85e50','#e4b54e','#4b9b88','#df8847','#7186ad','#d77b98'];
+ const clothMats=colors.map(c=>new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,roughness:.94}));
+ // Repeated individual fabric ribbons span from a raised centre ridge to both outer edges.
+ for(let i=0;i<14;i++){
+  const z=12-i*6.4, nx=28,ny=8;
   for(const side of [-1,1]){
    const positions=[],indices=[];
-   for(let ix=0;ix<=nx;ix++){const u=ix/nx,x=side*(.25+u*10.9);for(let iy=0;iy<=ny;iy++){const v=iy/ny;const y=11.5-2.25*v-.55*Math.sin(v*Math.PI/2)+.13*Math.sin(u*10+i)*v;const zz=z+(v-.5)*1.25;positions.push(x,y,zz);}}
-   for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++){const a=ix*(ny+1)+iy,b=a+ny+1;indices.push(a,b,a+1,b,b+1,a+1);}
+   for(let ix=0;ix<=nx;ix++){const u=ix/nx;for(let iy=0;iy<=ny;iy++){const v=iy/ny;const x=side*(.18+v*11.3);const sag=Math.sin(v*Math.PI/2);const ripple=.12*Math.sin(u*7.5+i*.7)+.07*Math.sin(u*16+i);const y=12.6-3.2*sag+ripple*(.25+sag);const zz=z+(u-.5)*2.7;positions.push(x,y,zz);}}
+   for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++){const a=ix*(ny+1)+iy,b=a+ny+1;indices.push(a,a+1,b,b,a+1,b+1);}
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();
-   const cloth=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:.92}));cloth.castShadow=true;cloth.receiveShadow=true;scene.add(cloth);animatedCloth.push(cloth);
-   line(scene,[[side*.25,11.5,z-.62],[side*5.2,10.35,z-.62],[side*11.15,8.7,z-.62]],.035,mat('#f7e0b8',.6,.12));
+   const cloth=new THREE.Mesh(geo,clothMats[i%clothMats.length]);cloth.castShadow=true;cloth.receiveShadow=true;scene.add(cloth);animatedCloth.push(cloth);
+   line(scene,[[side*.18,12.6,z-1.36],[side*5.4,11.1,z-1.36],[side*11.5,9.4,z-1.36]],.025,mat('#f1d7ae',.55,.12));
   }
  }
- const pole=mat('#6b5540',.48,.35);cyl(scene,.09,.09,52,pole,0,11.65,-19,12);
- for(const z of [8,-15,-38,-61])cyl(scene,.055,.055,2.5,pole,0,10.35,z,10);
+ const pole=mat('#5c4834',.45,.35);cyl(scene,.095,.095,55,pole,0,12.5,-20,14);
+ for(const z of [9,-12,-34,-56])cyl(scene,.06,.06,2.8,pole,0,11.1,z,10);
 }
+
 function buildStage(){
  const stage=new THREE.Group();scene.add(stage);stage.position.set(0,0,-48);
  const base=mat('#76513a'),red=mat('#923e36'),gold=mat('#d5a85e',.35,.35),dark=mat('#352b32');
@@ -145,7 +144,7 @@ function buildStage(){
 function init(){
  scene=new THREE.Scene();scene.background=new THREE.Color('#d9e4e2');scene.fog=new THREE.Fog('#d9e4e2',48,100);
  camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.72,16);camera.rotation.order='YXZ';
- renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;root.appendChild(renderer.domElement);
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;root.appendChild(renderer.domElement);
  scene.add(new THREE.HemisphereLight('#fff4dc','#9a8068',2.15));const sun=new THREE.DirectionalLight('#fff0cf',3.1);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-32;sun.shadow.camera.right=32;sun.shadow.camera.top=32;sun.shadow.camera.bottom=-65;scene.add(sun);
  const ground=mat('#d8c6a5');const floor=new THREE.Mesh(new THREE.PlaneGeometry(64,115),ground);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.08,-34);floor.receiveShadow=true;scene.add(floor);
  // broad central promenade with stone edging
@@ -207,7 +206,7 @@ function init(){
  document.getElementById('reset').onclick=()=>{gsap.to(camera.position,{x:0,y:1.72,z:5.6,duration:1.1,ease:'power2.inOut'});yaw=0;pitch=0};
  document.getElementById('share').onclick=async()=>{const data={title:'ULLAS 365 — Food & Trade Festival 2027',text:'Explore the ULLAS 365 festival ground in 3D.',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Link copied');}}catch(e){}};
  const clock=new THREE.Clock();
- function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(controlsReady){const speed=keys.forward||keys.back||keys.left||keys.right?dt*7:0;const forward=(keys.forward?1:0)-(keys.back?1:0);const side=(keys.right?1:0)-(keys.left?1:0);camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;camera.position.x=Math.max(-12,Math.min(12,camera.position.x));camera.position.z=Math.max(-76,Math.min(18,camera.position.z));camera.rotation.set(pitch,yaw,0,'YXZ');}renderer.render(scene,camera);}
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(controlsReady){const speed=keys.forward||keys.back||keys.left||keys.right?dt*4.2:0;const forward=(keys.forward?1:0)-(keys.back?1:0);const side=(keys.right?1:0)-(keys.left?1:0);camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;camera.position.x=Math.max(-3.2,Math.min(3.2,camera.position.x));camera.position.z=Math.max(-72,Math.min(18,camera.position.z));camera.rotation.set(pitch,yaw,0,'YXZ');}renderer.render(scene,camera);}
  animatedCloth.forEach((cloth,i)=>{gsap.to(cloth.rotation,{z:(i%2?1:-1)*.012,duration:2.4+(i%4)*.35,yoyo:true,repeat:-1,ease:'sine.inOut',delay:i*.12});});
  animate();window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));});
  loading.remove();
