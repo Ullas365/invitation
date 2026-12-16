@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#120818" />
   <title>ULLAS 365 — Food & Trade Festival 2027</title>
   <meta name="description" content="You are invited to ULLAS 365 Food & Trade Festival 2027, from 23rd to 31st January at B.S.A. Ground, Jiaganj, Murshidabad." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ULLAS 365 — Food & Trade Festival 2027" />
+  <meta property="og:description" content="23rd–31st January 2027 at B.S.A. Ground, Jiaganj, Murshidabad. You are cordially invited!" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ULLAS 365 — Food & Trade Festival 2027" />
+  <meta name="twitter:description" content="23rd–31st January 2027 at B.S.A. Ground, Jiaganj, Murshidabad. You are cordially invited!" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --gold:#f5b942; --deep-red:#8b1e24; --royal-bg:#120818; --card-glass:rgba(255,255,255,.08); }
@@ -91,8 +97,9 @@
   </style>
 </head>
 <body>
-  <div id="gate-overlay" aria-label="Festival entrance">
-    <div class="gate-arch-banner"><h2>ULLAS 365</h2><p>FOOD &amp; TRADE FESTIVAL 2027</p></div>
+  <noscript><style>#gate-overlay{display:none!important}</style></noscript>
+  <div id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-label="Festival entrance">
+    <div class="gate-arch-banner"><h2 id="gate-title">ULLAS 365</h2><p>FOOD &amp; TRADE FESTIVAL 2027</p></div>
     <div class="enter-btn-wrap"><button class="enter-btn" type="button" onclick="openFestivalGate()">✨ Enter Festival Gate ✨</button></div>
     <div class="gate-door gate-left" aria-hidden="true"></div><div class="gate-door gate-right" aria-hidden="true"></div>
   </div>
@@ -101,7 +108,7 @@
     <div class="drape-row row-2"><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div></div>
     <div class="fairy-lights"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
   </div>
-  <main class="container">
+  <main class="container" id="main-content" tabindex="-1" inert>
     <div class="badge">You Are Cordially Invited</div>
     <h1 class="main-title">ULLAS 365</h1>
     <div class="subtitle">FOOD &amp; TRADE FESTIVAL 2027</div>
@@ -144,23 +151,42 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script>
+    const gateOverlay = document.getElementById('gate-overlay');
+    const mainContent = document.getElementById('main-content');
     function openFestivalGate() {
-      document.getElementById('gate-overlay').classList.add('opened');
+      if (gateOverlay.classList.contains('opened')) return;
+      gateOverlay.classList.add('opened');
+      mainContent.removeAttribute('inert');
+      mainContent.focus({preventScroll:true});
       if (typeof confetti === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        confetti({particleCount:90,spread:80,origin:{y:.6},colors:['#f5b942','#ff3b5c','#00c9a7','#ffffff']});
+        try {
+          confetti({particleCount:90,spread:80,origin:{y:.6},colors:['#f5b942','#ff3b5c','#00c9a7','#ffffff']});
+        } catch (error) {
+          console.warn('Confetti animation could not be started.', error);
+        }
       }
     }
     const eventStart = new Date('2027-01-23T11:00:00+05:30').getTime();
     const eventEnd = new Date('2027-02-01T00:00:00+05:30').getTime();
     const countdown = document.getElementById('countdown');
+    let countdownTimer;
+    let countdownState = 'waiting';
     function updateCountdown() {
       const now = Date.now();
       if (now >= eventStart && now < eventEnd) {
-        countdown.innerHTML = '<div class="badge">🎉 Festival is Live!</div>';
+        if (countdownState !== 'live') {
+          countdownState = 'live';
+          countdown.innerHTML = '<div class="badge" role="status">🎉 Festival is Live!</div>';
+          clearInterval(countdownTimer);
+        }
         return;
       }
       if (now >= eventEnd) {
-        countdown.innerHTML = '<div class="badge">Festival has ended. Thank you!</div>';
+        if (countdownState !== 'ended') {
+          countdownState = 'ended';
+          countdown.innerHTML = '<div class="badge" role="status">Festival has ended. Thank you!</div>';
+          clearInterval(countdownTimer);
+        }
         return;
       }
       const diff = eventStart - now;
@@ -170,7 +196,7 @@
       document.getElementById('secs').textContent = Math.floor(diff / 1000 % 60);
     }
     updateCountdown();
-    setInterval(updateCountdown,1000);
+    countdownTimer = setInterval(updateCountdown,1000);
     async function shareInvite() {
       const shareData = {title:'ULLAS 365 — Food & Trade Festival 2027',text:'You are invited to ULLAS 365 Food & Trade Festival (23rd - 31st Jan 2027) at B.S.A. Ground, Jiaganj!',url:window.location.href};
       try {
