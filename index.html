@@ -108,7 +108,7 @@
     <div class="drape-row row-2"><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div><div class="swag"></div></div>
     <div class="fairy-lights"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
   </div>
-  <main class="container" id="main-content" tabindex="-1" inert>
+  <main class="container" id="main-content" tabindex="-1">
     <div class="badge">You Are Cordially Invited</div>
     <h1 class="main-title">ULLAS 365</h1>
     <div class="subtitle">FOOD &amp; TRADE FESTIVAL 2027</div>
@@ -153,6 +153,7 @@
   <script>
     const gateOverlay = document.getElementById('gate-overlay');
     const mainContent = document.getElementById('main-content');
+    mainContent.inert = true;
     function openFestivalGate() {
       if (gateOverlay.classList.contains('opened')) return;
       gateOverlay.classList.add('opened');
